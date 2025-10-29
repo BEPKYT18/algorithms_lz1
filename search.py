@@ -1,10 +1,10 @@
 import random 
 
-c=random.sample(range(1,1001), 100)
+c=random.sample(range(1,1001), 100)         #создаём список из случайных неповторяющихся значений
 
-print(c, "\n")
+print("исходный список: ", c, "\n")
 
-def select_sort(q):
+def select_sort(q):                            #функция сортировки выбором
    for i in range(0,len(q)):
     mn=q[i]
     for j in range(i,len(q)):
@@ -15,23 +15,23 @@ def select_sort(q):
     q[i], q[mni] = mn, q[i]
                
 
-def lin_poisk(x,spisok):
+def lin_poisk(x,spisok):                    #функция линейного поиска
     s=0
     j=0
 
     for i in range(0,len(spisok)):
             if x==spisok[i]:
                 s+=1
-                print(i,s)
+                print(f"номер элемента, найденного линейным поиском: {i}, количество сравнений: {s}")
                 j=i
                 break
             else:
                 s+=1
     if x!=spisok[j]:
-            print('not found')
+            print('элемент не найден :(')
             
 
-def bin_search(x,spisok):
+def bin_search(x,spisok):                   #функция бинарного поиска
     s=0
     left=0
     right=len(spisok)-1
@@ -49,12 +49,13 @@ def bin_search(x,spisok):
             else:
                 left=mid+1
                 s+=1
-    print(ind,s)
+    if ind!=-1:            
+        print(f'номер элемента, найденного бинарным поиском {ind}, количество сравнений: {s}')
         
 select_sort(c)
-print(c)
+print("отсортированный список: ", c)
 
-n=int(input())
+n=int(input("введите элемент, который требуется найти в списке: "))
 
 lin_poisk(n,c)
 bin_search(n,c)
